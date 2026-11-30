@@ -1,0 +1,104 @@
+PATTERNS
+Appl[ben] [>:>] AftAppl[-oblig_mal]
+Appl[mal] [>:>] AftAppl[-oblig_ben]
+NoAppl[-oblig_ben,-oblig_mal]
+
+PATTERN NonDynPreStemAndStem
+(NegPref [>:>])? Stem
+
+PATTERN ErgSg
+Erg[3sg_erg,-bef_dyn] [>:>] NonDynPreStemAndStem[|[caus,trans]]
+Erg[3sg_erg,bef_dyn] [>:>] DynPref[aft_3sg_erg] [>:>] Stem[|[caus,trans]]
+
+PATTERN AftAppl
+NonDynPreStemAndStem
+DynPref[-aft_3sg_erg] [>:>] Stem
+ErgSg
+Erg[3pl_erg,-begin] [>:>] NonDynPreStemAndStem[|[caus,trans]]
+
+PATTERN NoAppl
+NonDynPreStemAndStem
+ErgSg
+DynPrefBegin [>:>] Root[-trans] StemSuff
+
+PATTERN Stem
+(Caus [>:>])? (Caus [>:>])? Root StemSuff
+
+PATTERN StemSuff
+([>:>] Refact)? ([>:>] Pot)? ([>:>] Tenses)?
+
+PATTERN Tenses
+(PastExtra [>:>])? TenseMain
+
+LEXICON Root
+<стоять>:т{ə}
+<сидеть>:с{ə}
+<лежать>:лъ{ə}
+<быть>:Iэ
+<хотеть>:йэй[oblig_ben]
+<желать>:фI[oblig_mal]
+<быть.одетым.на>:гъ{ə}
+<быть.частью>:щ{ə}
+<быть.подобным>:эдэ[oblig_ben]
+<держать>:Iыгъ{ə}[trans]
+
+LEXICON Caus
+<caus>:гъэ[caus]
+
+LEXICON Refact
+<re>:ж{ə}
+
+LEXICON Pot
+<pot>:ф{ə}
+
+LEXICON NegPref
+<neg>:мы
+
+LEXICON DynPref
+<dyn>:о[1_2,dyn]
+<dyn>:э[dyn,aft_3sg_erg]
+
+LEXICON DynPrefBegin
+<dyn>:мэ
+
+LEXICON WImp
+<wimp>:wimp
+
+LEXICON PastExtra
+<pst>:гъэ
+
+LEXICON TenseMain
+<mod>:н{ə}
+<mod>:нэ[kub]
+<fut>:ну
+<pst>:а
+
+LEXICON Erg
+<3sg.erg>:и[3sg_erg]
+<3sg.erg>:й[3sg_erg,bef_dyn]
+<3pl.erg>:а[3pl_erg]
+<3pl.erg>:я[3pl_erg,begin]
+
+LEXICON Appl
+<com>:дэ
+<ben>:хуэ[ben]
+<mal>:фIэ[mal]
+<loc>:дэ # в табличке не было
+<loc>:хэ
+<loc>:и
+<loc>:щIэ
+<loc>:те # как устроено чередование?
+<genloc>:щы
+<loc>:фIэ # в табличке не было
+<loc>:пы
+<loc>:къуэ
+<loc>:гуэ
+<loc>:кIуэцIы
+<loc>:пхы # в табличке не было
+<loc>:Iу
+<loc>:бгъэдэ
+<loc>:бгъуыры
+<loc>:кIэры
+<loc>:жьэхэ # не было в табличке
+<loc>:щхьэры # не было в табличке
+<loc>:щхьэщы # не было в табличке
