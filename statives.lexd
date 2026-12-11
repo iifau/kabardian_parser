@@ -1,25 +1,34 @@
 PATTERNS
-Appl[ben] [>:>] AftAppl[-oblig_mal]
-Appl[mal] [>:>] AftAppl[-oblig_ben]
-NoAppl[-oblig_ben,-oblig_mal]
+Appl[ben] [>:>] AftAppl[oblig_ben]
+Appl[mal] [>:>] AftAppl[oblig_mal]
+Appl [>:>] AftAppl[-oblig_ben,-oblig_mal,-no_appl]
+NoAppl
 
 PATTERN NonDynPreStemAndStem
 (NegPref [>:>])? Stem
 
 PATTERN ErgSg
-Erg[3sg_erg,-bef_dyn] [>:>] NonDynPreStemAndStem[|[caus,trans]]
-Erg[3sg_erg,bef_dyn] [>:>] DynPref[aft_3sg_erg] [>:>] Stem[|[caus,trans]]
+Erg[3sg_erg,-bef_dyn] [>:>] (NegPref [>:>])? TransStem
+Erg[3sg_erg,bef_dyn] [>:>] DynPref[aft_3sg_erg] [>:>] TransStem
 
 PATTERN AftAppl
 NonDynPreStemAndStem
 DynPref[-aft_3sg_erg] [>:>] Stem
 ErgSg
-Erg[3pl_erg,-begin] [>:>] NonDynPreStemAndStem[|[caus,trans]]
+Erg[3pl_erg,-begin] [>:>] (NegPref [>:>])? TransStem
 
 PATTERN NoAppl
-NonDynPreStemAndStem
-ErgSg
-DynPrefBegin [>:>] Root[-trans] StemSuff
+(NegPref [>:>])? NoApplStem
+Erg[3sg_erg,-bef_dyn] [>:>] (NegPref [>:>])? NoApplStem
+Erg[3sg_erg,bef_dyn] [>:>] DynPref[aft_3sg_erg] [>:>] NoApplStem
+Erg[3pl_erg,begin] [>:>] (NegPref [>:>])? NoApplStem
+
+PATTERN TransStem
+Root[trans] StemSuff
+Caus [>:>] (Caus [>:>])? Root StemSuff
+
+PATTERN NoApplStem
+(Caus [>:>])? (Caus [>:>])? Root[no_appl] StemSuff
 
 PATTERN Stem
 (Caus [>:>])? (Caus [>:>])? Root StemSuff
@@ -40,7 +49,7 @@ LEXICON Root
 <быть.одетым.на>:гъ{ə}
 <быть.частью>:щ{ə}
 <быть.подобным>:эдэ[oblig_ben]
-<держать>:Iыгъ{ə}[trans]
+<держать>:Iыгъ{ə}[trans,no_appl]
 
 LEXICON Caus
 <caus>:гъэ[caus]
